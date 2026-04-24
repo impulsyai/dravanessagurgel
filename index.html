@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dra. Vanessa Gurgel - Dermatologista e Estética em Barreiras</title>
+    
+    <!-- Meta Tags SEO -->
+    <meta name="description" content="Dermatologista com 15 anos de experiência e título de especialista pela SBD. Referência em dermatologia clínica e estética avançada no Instituto Vanessa Gurgel.">
+    <meta name="keywords" content="dermatologista, barreiras, estetica, botox, preenchimento, laser discovery pico, ultraformer, dr vanessa gurgel">
+    <meta property="og:title" content="Dra. Vanessa Gurgel | Dermatologia Avançada">
+    <meta property="og:description" content="Instituto Vanessa Gurgel. Tecnologia de ponta e cuidado premium para a sua pele.">
+    <meta property="og:type" content="website">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Config Data -->
+    <script src="config.js"></script>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            primary: '#B8860B',    // Dourado intenso
+                            secondary: '#D4A574',  // Rose-gold / nude
+                            accent: '#FAF5EF',     // Creme clássico
+                            dark: '#1A1510',       // Quase preto
+                            light: '#FFFFFF'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cinzel"', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS -->
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            background-color: #FAF5EF;
+            cursor: none; /* Custom Cursor */
+        }
+
+        /* Custom Cursor Style */
+        .custom-cursor {
+            width: 12px;
+            height: 12px;
+            background-color: #B8860B;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+            mix-blend-mode: difference;
+        }
+        .custom-cursor.hover {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(184, 134, 11, 0.2);
+            border: 1px solid #B8860B;
+            mix-blend-mode: normal;
+        }
+
+        /* Scroll Progress */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #B8860B, #D4A574);
+            z-index: 9999;
+            width: 0%;
+            box-shadow: 0 0 10px rgba(184,134,11,0.5);
+        }
+
+        /* FAB Animation */
+        @keyframes fabPulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+            70% { box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        .fab-pulse {
+            animation: fabPulse 2s infinite;
+        }
+
+        /* Ken Burns Effect */
+        @keyframes kenburns {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
+        }
+        .ken-burns { animation: kenburns 20s ease infinite alternate; }
+
+        /* Float Hero Image */
+        @keyframes floatHero {
+            0%   { transform: translateY(0px); }
+            50%  { transform: translateY(-16px); }
+            100% { transform: translateY(0px); }
+        }
+        .float-hero { animation: floatHero 5s ease-in-out infinite; }
+
+        /* Procedures Carousel */
+        @keyframes scrollTrack {
+            0%   { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .proc-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            padding: 10px 22px;
+            border-radius: 999px;
+            border: 1.5px solid rgba(184, 134, 11, 0.25);
+            background: rgba(184, 134, 11, 0.04);
+            color: #1A1510;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            cursor: default;
+            transition: background 0.2s, border-color 0.2s;
+        }
+        .proc-tag:hover {
+            background: rgba(184, 134, 11, 0.12);
+            border-color: rgba(184, 134, 11, 0.5);
+        }
+        .proc-tag::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #B8860B;
+            flex-shrink: 0;
+        }
+
+        /* Dynamic Navbar */
+        #navbar {
+            background-color: transparent;
+            transition: all 0.4s ease;
+        }
+        #navbar.scrolled {
+            background-color: rgba(250, 246, 240, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(184, 134, 11, 0.1);
+            box-shadow: 0 4px 25px rgba(26, 21, 16, 0.08);
+        }
+        
+        /* Tech Slider */
+        .tech-slider {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        .tech-slider .tech-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            animation: techFade 25s infinite;
+        }
+        .tech-slider .tech-slide:nth-child(1) { animation-delay: 0s; }
+        .tech-slider .tech-slide:nth-child(2) { animation-delay: 5s; }
+        .tech-slider .tech-slide:nth-child(3) { animation-delay: 10s; }
+        .tech-slider .tech-slide:nth-child(4) { animation-delay: 15s; }
+        .tech-slider .tech-slide:nth-child(5) { animation-delay: 20s; }
+
+        @keyframes techFade {
+            0%, 20%, 100% { opacity: 0; transform: scale(1.05); }
+            4%, 16% { opacity: 1; transform: scale(1); }
+        }
+
+        #navbar .nav-link, #menu-toggle {
+            color: white;
+            transition: color 0.3s ease;
+        }
+        #navbar.scrolled .nav-link, #navbar.scrolled #menu-toggle {
+            color: #1A1510;
+        }
+        #navbar .nav-link:hover {
+            color: #B8860B;
+        }
+
+        /* Buttons */
+        .btn-gold {
+            background: linear-gradient(135deg, #B8860B 0%, #D4A574 100%);
+            color: white;
+            transition: all 0.4s ease;
+        }
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(184, 134, 11, 0.3);
+        }
+
+        /* Masked Reveal */
+        .mask-wrap { overflow: hidden; display: block; }
+        .mask-text {
+            display: block;
+            transform: translateY(110%);
+            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .mask-text.revealed { transform: translateY(0); }
+
+        /* Float WhatsApp */
+        .float-wpp {
+            position: fixed; bottom: 30px; right: 30px;
+            background-color: #25d366; color: white;
+            width: 60px; height: 60px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 32px; box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+            z-index: 1000; transition: all 0.3s ease; animation: pulse 2s infinite;
+        }
+        .float-wpp:hover { transform: scale(1.1); }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+            70% { box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        
+        .shimmer-card {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        .shimmer-card:hover { transform: translateY(-5px); }
+
+        .image-overlay::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, transparent, rgba(26,26,26,0.2));
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: var(--color-primary);
+            border-radius: 50%;
+            opacity: 0.6;
+            filter: blur(1px);
+        }
+        @keyframes floatParticle {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <!-- Preloader -->
+    <div id="preloader" class="fixed inset-0 bg-brand-accent z-[9999] flex justify-center items-center">
+        <div class="flex flex-col items-center gap-4">
+            <div class="w-16 h-16 border-2 border-brand-primary/20 border-t-brand-primary rounded-full animate-spin"></div>
+            <p class="font-serif italic text-brand-primary text-lg">Preparando experiência...</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 w-full z-[100] py-4" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 flex justify-between items-center">
+            <div class="cursor-pointer">
+                <img src="assets/img/logo.webp" alt="Instituto Vanessa Gurgel" class="h-10 md:h-12 w-auto object-contain drop-shadow-md">
+            </div>
+            <div class="hidden lg:flex items-center space-x-8">
+                <a href="#especialidades" class="nav-link text-xs uppercase tracking-widest font-bold">Especialidades</a>
+                <a href="#tecnologia" class="nav-link text-xs uppercase tracking-widest font-bold">Tecnologia</a>
+                <a href="#dra" class="nav-link text-xs uppercase tracking-widest font-bold">Dra. Vanessa</a>
+                <a href="#instituto" class="nav-link text-xs uppercase tracking-widest font-bold">Instituto</a>
+                <a href="https://api.whatsapp.com/send?phone=5577999155465&text=Gostaria%20de%20agendar%20uma%20consulta%20com%20a%20Dra.%20Vanessa%20Gurgel,%20pode%20me%20ajudar?" target="_blank" class="btn-gold px-6 py-3 rounded-full text-xs uppercase tracking-widest font-bold">
+                    Agendar
+                </a>
+            </div>
+            <button class="lg:hidden text-2xl" id="menu-toggle"><i class="ph ph-list"></i></button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed inset-0 bg-brand-accent z-[999] translate-x-full transition-transform duration-500 flex flex-col items-center justify-center space-y-8 p-10">
+        <button class="absolute top-8 right-8 text-brand-dark text-4xl" id="menu-close"><i class="ph ph-x"></i></button>
+        <a href="#especialidades" class="text-xl uppercase tracking-widest font-bold">Especialidades</a>
+        <a href="#tecnologia" class="text-xl uppercase tracking-widest font-bold">Tecnologia</a>
+        <a href="#dra" class="text-xl uppercase tracking-widest font-bold">Dra. Vanessa</a>
+        <a href="#instituto" class="text-xl uppercase tracking-widest font-bold">Instituto</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-24 overflow-hidden">
+        <div class="absolute inset-0 z-0 bg-brand-dark">
+            <img src="assets/img/hero-bg.png" alt="Background Clínica" class="w-full h-full object-cover opacity-50 ken-burns">
+            
+            <!-- Mesclagem Discreta da Dra (Overlay Mobile Apenas) -->
+            <div class="absolute inset-0 z-0 flex items-end justify-end pointer-events-none overflow-hidden lg:hidden">
+                <img src="assets/img/hero-mobile.png" alt="Dra. Vanessa Gurgel" 
+                     class="w-full h-[80%] object-contain object-bottom opacity-75 mix-blend-luminosity transform translate-x-1/4 transition-opacity duration-1000"
+                     style="mask-image: linear-gradient(to left, black 50%, transparent 95%), linear-gradient(to top, black 50%, transparent 95%); -webkit-mask-image: linear-gradient(to left, black 50%, transparent 95%), linear-gradient(to top, black 50%, transparent 95%);">
+            </div>
+
+            <div class="absolute inset-0 bg-gradient-to-b from-brand-dark/50 via-transparent to-brand-dark/95"></div>
+        </div>
+        <div id="heroParticles" class="absolute inset-0 z-0 pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 w-full grid md:grid-cols-2 gap-12 items-center">
+            
+            <div class="gsap-hero-text">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-brand-primary/30 bg-white/50 backdrop-blur-sm mb-6">
+                    <span class="w-2 h-2 rounded-full bg-brand-primary animate-pulse"></span>
+                    <span class="text-xs uppercase tracking-widest font-bold text-brand-dark/70">Instituto Vanessa Gurgel</span>
+                </div>
+                
+                <h1 class="font-serif text-5xl md:text-7xl font-bold text-white leading-[1.1] mb-6 mask-wrap">
+                    <span class="mask-text">Realce sua <br>
+                    <span class="text-brand-primary italic font-normal">beleza natural</span>.</span>
+                </h1>
+                
+                <p class="text-lg md:text-xl text-white/70 mb-8 max-w-lg leading-relaxed mask-wrap">
+                    <span class="mask-text">Recupere a confiança na sua aparência com tratamentos estéticos avançados que respeitam a sua identidade. 15 anos de excelência em Barreiras.</span>
+                </p>
+
+                <div class="flex items-center gap-3 mb-10 bg-white/10 backdrop-blur-md py-3 px-5 rounded-2xl border border-white/10 w-fit mask-wrap">
+                    <span class="mask-text flex items-center gap-2">
+                        <i class="ph-fill ph-seal-check text-brand-primary text-xl"></i>
+                        <span class="text-sm font-bold text-white">Especialista SBD • CRM 20578</span>
+                    </span>
+                </div>
+                
+                <div class="mask-wrap">
+                    <span class="mask-text">
+                        <a href="https://api.whatsapp.com/send?phone=5577999155465" target="_blank" class="btn-gold px-8 py-4 rounded-full text-center uppercase tracking-wider font-bold inline-flex items-center gap-2">
+                            <i class="ph-fill ph-whatsapp-logo text-xl"></i> Agendar Consulta
+                        </a>
+                    </span>
+                </div>
+            </div>
+            
+            <!-- Hero Image com Float + Card Detalhe -->
+            <div class="relative hidden md:flex items-center justify-center gsap-hero-img">
+                <!-- Imagem principal com efeito float -->
+                <div class="relative inline-block">
+                    <div class="rounded-[40px] overflow-hidden shadow-2xl float-hero" style="max-width:420px;">
+                        <img src="assets/img/hero-desktop.png" alt="Dra. Vanessa Gurgel" class="w-full h-auto block object-contain">
+                    </div>
+
+                    <!-- Card detalhe sobreposto no canto inferior -->
+                    <div class="absolute -bottom-5 -left-8 bg-white/90 backdrop-blur-md rounded-2xl shadow-xl px-5 py-4 flex items-center gap-4" style="min-width:220px;">
+                        <div class="w-10 h-10 rounded-full bg-brand-primary/10 flex items-center justify-center flex-shrink-0">
+                            <i class="ph-fill ph-seal-check text-brand-primary text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-brand-dark text-sm leading-tight">Dra. Vanessa Gurgel</p>
+                            <p class="text-brand-dark/50 text-xs">Dermatologista · CRM 20578</p>
+                            <div class="flex gap-0.5 mt-1">
+                                <i class="ph-fill ph-star text-amber-400 text-xs"></i>
+                                <i class="ph-fill ph-star text-amber-400 text-xs"></i>
+                                <i class="ph-fill ph-star text-amber-400 text-xs"></i>
+                                <i class="ph-fill ph-star text-amber-400 text-xs"></i>
+                                <i class="ph-fill ph-star text-amber-400 text-xs"></i>
+                                <span class="text-xs text-brand-dark/50 ml-1">4.9 Google</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specialties -->
+    <section id="especialidades" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-brand-dark mb-4">Especialidades</h2>
+                <p class="text-brand-dark/70 text-lg">Soluções completas para sua pele e bem-estar.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-brand-accent p-10 rounded-[32px] shimmer-card border border-brand-primary/10">
+                    <i class="ph-fill ph-sparkle text-4xl text-brand-primary mb-6"></i>
+                    <h3 class="font-serif text-2xl font-bold mb-4">Rejuvenescimento Facial</h3>
+                    <p class="text-brand-dark/70 mb-6">Toxina botulínica, preenchimentos, fios de PDO e bioestimuladores para valorizar seus traços com naturalidade.</p>
+                </div>
+                <div class="bg-brand-dark text-white p-10 rounded-[32px] shimmer-card">
+                    <i class="ph-fill ph-bandaids text-4xl text-brand-primary mb-6"></i>
+                    <h3 class="font-serif text-2xl font-bold mb-4">Tratamento da Pele</h3>
+                    <p class="text-white/70 mb-6">Controle definitivo de melasma, acne, cicatrizes e doenças de pele com a expertise de uma Especialista SBD.</p>
+                </div>
+                <div class="bg-brand-accent p-10 rounded-[32px] shimmer-card border border-brand-primary/10">
+                    <i class="ph-fill ph-person-simple-walk text-4xl text-brand-primary mb-6"></i>
+                    <h3 class="font-serif text-2xl font-bold mb-4">Contorno Corporal</h3>
+                    <p class="text-brand-dark/70 mb-6">Preenchimento de glúteos e tecnologias não-invasivas para tratamento de flacidez e gordura localizada.</p>
+                </div>
+            </div>
+            <div class="mt-16 text-center">
+                <a href="https://api.whatsapp.com/send?phone=5577999155465" target="_blank" class="btn-gold px-10 py-5 rounded-full text-sm uppercase tracking-widest font-bold inline-flex items-center gap-2">
+                    Quero meu plano de tratamento
+                </a>
+            </div>
+
+            <!-- Carrossel de Procedimentos -->
+            <div class="mt-16">
+                <p class="text-center text-xs uppercase tracking-widest text-brand-dark/40 font-bold mb-6">Todos os procedimentos disponíveis</p>
+                <div class="relative overflow-hidden" style="mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);">
+                    <div id="procedures-track" class="flex gap-4 w-max" style="animation: scrollTrack 30s linear infinite;">
+                        <!-- Procedimentos (duplicados para loop infinito) -->
+                        <div class="flex gap-4 flex-shrink-0" id="proc-set-1">
+                            <span class="proc-tag">Aplicação de Toxina Botulínica</span>
+                            <span class="proc-tag">Harmonização Facial e Corporal</span>
+                            <span class="proc-tag">Preenchimentos Faciais</span>
+                            <span class="proc-tag">Lifting Temporal com Fios</span>
+                            <span class="proc-tag">Preenchimentos de Glúteos</span>
+                            <span class="proc-tag">Bioestimuladores de Colágeno</span>
+                            <span class="proc-tag">Skinbooster</span>
+                            <span class="proc-tag">Fios de PDO</span>
+                            <span class="proc-tag">Peelings</span>
+                            <span class="proc-tag">Doenças de Pele</span>
+                            <span class="proc-tag">Queda de Cabelo · Intradermoterapia</span>
+                            <span class="proc-tag">Unha</span>
+                            <span class="proc-tag">Ultraformer MPT</span>
+                            <span class="proc-tag">Laser Discovery Pico</span>
+                            <span class="proc-tag">Tsculptor · Campo Eletromagnético</span>
+                            <span class="proc-tag">Secret · Radiofrequência Microagulhada</span>
+                            <span class="proc-tag">Criofrequência</span>
+                            <span class="proc-tag">Melasma · Manchas · Estrias</span>
+                        </div>
+                        <!-- Duplicata para loop contínuo -->
+                        <div class="flex gap-4 flex-shrink-0" aria-hidden="true">
+                            <span class="proc-tag">Aplicação de Toxina Botulínica</span>
+                            <span class="proc-tag">Harmonização Facial e Corporal</span>
+                            <span class="proc-tag">Preenchimentos Faciais</span>
+                            <span class="proc-tag">Lifting Temporal com Fios</span>
+                            <span class="proc-tag">Preenchimentos de Glúteos</span>
+                            <span class="proc-tag">Bioestimuladores de Colágeno</span>
+                            <span class="proc-tag">Skinbooster</span>
+                            <span class="proc-tag">Fios de PDO</span>
+                            <span class="proc-tag">Peelings</span>
+                            <span class="proc-tag">Doenças de Pele</span>
+                            <span class="proc-tag">Queda de Cabelo · Intradermoterapia</span>
+                            <span class="proc-tag">Unha</span>
+                            <span class="proc-tag">Ultraformer MPT</span>
+                            <span class="proc-tag">Laser Discovery Pico</span>
+                            <span class="proc-tag">Tsculptor · Campo Eletromagnético</span>
+                            <span class="proc-tag">Secret · Radiofrequência Microagulhada</span>
+                            <span class="proc-tag">Criofrequência</span>
+                            <span class="proc-tag">Melasma · Manchas · Estrias</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Technology -->
+    <section id="tecnologia" class="py-24 bg-brand-dark text-white relative">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 grid md:grid-cols-2 gap-16 items-center">
+            <div class="relative rounded-[40px] overflow-hidden aspect-square shadow-2xl">
+                <!-- Tech Slider (Fade) -->
+                <div class="tech-slider">
+                    <img src="assets/img/tecnologia.png" alt="Laser Discovery Pico" class="tech-slide">
+                    <img src="assets/img/ultraformer.png" alt="Ultraformer MPT" class="tech-slide">
+                    <img src="assets/img/crio.png" alt="Criofrequência" class="tech-slide">
+                    <img src="assets/img/tsculptor.png" alt="Tsculptor" class="tech-slide">
+                    <img src="assets/img/harmony.png" alt="Harmony Laser" class="tech-slide">
+                </div>
+                <!-- Badge -->
+                <div class="absolute bottom-6 right-6 bg-brand-dark/80 backdrop-blur-md border border-brand-primary/20 px-6 py-3 rounded-full flex items-center gap-2">
+                    <div class="w-2 h-2 rounded-full bg-brand-primary animate-pulse"></div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-primary">Padrão Ouro</span>
+                </div>
+            </div>
+            <div>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold mb-6">Tecnologia Padrão Ouro</h2>
+                <p class="text-white/70 text-lg mb-8 leading-relaxed">
+                    O Instituto Vanessa Gurgel possui um dos parques tecnológicos mais avançados do Brasil. Com o <strong>Laser Discovery Pico</strong>, <strong>Ultraformer MPT</strong> e outras tecnologias consagradas, entregamos resultados incomparáveis em rejuvenescimento, flacidez e manchas.
+                </p>
+                <ul class="space-y-4 text-white/80">
+                    <li class="flex items-center gap-3"><i class="ph-fill ph-check-circle text-brand-primary"></i> Laser Discovery Pico (Melasma, Cicatrizes, Rugas)</li>
+                    <li class="flex items-center gap-3"><i class="ph-fill ph-check-circle text-brand-primary"></i> Ultraformer MPT (Lifting sem cortes)</li>
+                    <li class="flex items-center gap-3"><i class="ph-fill ph-check-circle text-brand-primary"></i> Harmony Laser (Rejuvenescimento Avançado)</li>
+                    <li class="flex items-center gap-3"><i class="ph-fill ph-check-circle text-brand-primary"></i> Tsculptor & Criofrequência (Contorno Corporal)</li>
+                </ul>
+                <a href="https://api.whatsapp.com/send?phone=5577999155465" target="_blank" class="mt-8 btn-gold px-8 py-4 rounded-full text-sm uppercase tracking-widest font-bold inline-flex items-center gap-2">
+                    Falar com especialista
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctor Section -->
+    <section id="dra" class="py-24 bg-brand-accent">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 grid md:grid-cols-2 gap-16 items-center">
+            <div class="order-2 md:order-1">
+                <div class="text-brand-primary font-bold tracking-widest uppercase text-sm mb-4">Sobre a Doutora</div>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-brand-dark mb-6">Dra. Vanessa Gurgel</h2>
+                <p class="text-brand-dark/70 text-lg mb-6 leading-relaxed">
+                    Dermatologista há 15 anos, título de Especialista em Pele pela Sociedade Brasileira de Dermatologia (SBD). Professora e Embaixadora Afya.
+                </p>
+                <p class="text-brand-dark/70 text-lg mb-8 leading-relaxed">
+                    Cuidar da sua pele é mais do que uma profissão, é minha paixão. Sempre com segurança, naturalidade e excelência.
+                </p>
+                <a href="https://www.instagram.com/dravanessagurgel/" target="_blank" class="inline-flex items-center gap-2 font-bold text-brand-dark hover:text-brand-primary transition-colors mb-10">
+                    <i class="ph-fill ph-instagram-logo text-2xl"></i> Acompanhe no Instagram
+                </a>
+
+                <div class="grid grid-cols-2 gap-6 pt-8 border-t border-brand-dark/10">
+                    <div>
+                        <div class="text-3xl font-serif font-bold text-brand-primary mb-1">23.8k</div>
+                        <div class="text-sm font-bold uppercase tracking-wider text-brand-dark/70">Seguidores</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-serif font-bold text-brand-primary mb-1">10k+</div>
+                        <div class="text-sm font-bold uppercase tracking-wider text-brand-dark/70">Pacientes Atendidas</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-serif font-bold text-brand-primary mb-1 flex items-center gap-2">4.9 <i class="ph-fill ph-star text-xl"></i></div>
+                        <div class="text-sm font-bold uppercase tracking-wider text-brand-dark/70">Google Review</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-serif font-bold text-brand-primary mb-1">270+</div>
+                        <div class="text-sm font-bold uppercase tracking-wider text-brand-dark/70">Avaliações Positivas</div>
+                    </div>
+                </div>
+            </div>
+            <div class="order-1 md:order-2 rounded-[40px] overflow-hidden image-overlay aspect-[4/5] shadow-2xl">
+                <img src="assets/img/dra_vanessa.jpg" alt="Dra. Vanessa Gurgel" class="w-full h-full object-cover object-top">
+            </div>
+        </div>
+    </section>
+
+    <!-- Antes e Depois (Resultados) -->
+    <section id="resultados" class="py-24 bg-brand-dark text-white overflow-hidden relative">
+        <div class="absolute inset-0 opacity-10 bg-[url('assets/img/hero-bg.png')] bg-cover bg-center mix-blend-overlay"></div>
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <div class="text-brand-primary font-bold tracking-widest uppercase text-sm mb-4">Portfólio Clínico</div>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold mb-4">Resultados Reais</h2>
+                <p class="text-white/70 text-lg">A ciência da beleza natural aplicada na prática.</p>
+            </div>
+            
+            <div class="relative max-w-5xl mx-auto bg-white/5 backdrop-blur-sm border border-brand-primary/20 rounded-[40px] p-4 md:p-8 shadow-2xl">
+                <div class="grid md:grid-cols-2 gap-8 lg:gap-16 items-center">
+                    <div class="relative rounded-[30px] overflow-hidden shadow-2xl bg-black/20 flex items-center justify-center w-full aspect-square md:aspect-[4/3] p-2 border border-white/5">
+                        <!-- Imagem do Carrossel -->
+                        <img id="result-img" src="assets/img/resultados/botox.png" alt="Antes e Depois" class="w-full h-full object-contain rounded-[20px] transition-opacity duration-300 opacity-100">
+                    </div>
+                    <div class="px-4 md:px-8 py-6">
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-primary/10 border border-brand-primary/30 text-brand-primary text-xs font-bold uppercase tracking-widest mb-6" id="result-tag">
+                            Rejuvenescimento
+                        </div>
+                        <h3 class="font-serif text-3xl md:text-4xl font-bold mb-6 text-white" id="result-title">Toxina Botulínica</h3>
+                        <p class="text-white/70 text-lg mb-10 leading-relaxed min-h-[100px]" id="result-desc">
+                            Suavização elegante de rugas e linhas de expressão, garantindo um aspecto natural, descansado e preservando a identidade do paciente.
+                        </p>
+                        
+                        <!-- Navigation Arrows & Indicators -->
+                        <div class="flex items-center gap-6">
+                            <div class="flex gap-3">
+                                <button onclick="prevResult()" class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-brand-primary hover:border-brand-primary hover:text-white transition-all group">
+                                    <i class="ph-bold ph-arrow-left group-hover:-translate-x-1 transition-transform"></i>
+                                </button>
+                                <button onclick="nextResult()" class="w-12 h-12 rounded-full border border-brand-primary flex items-center justify-center bg-brand-primary text-white hover:bg-white hover:border-white hover:text-brand-dark transition-all shadow-[0_0_15px_rgba(184,134,11,0.4)] group">
+                                    <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                                </button>
+                            </div>
+                            <div class="flex gap-2" id="result-dots">
+                                <!-- Dots gerados por JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof -->
+    <section class="py-24 bg-white border-t border-brand-primary/10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 text-center">
+            <h2 class="font-serif text-4xl font-bold text-brand-dark mb-4">A escolha de quem exige o melhor</h2>
+            <p class="text-brand-dark/70 text-lg mb-16 max-w-2xl mx-auto">Junte-se a uma comunidade de mais de 23.000 pessoas que confiam na expertise da Dra. Vanessa Gurgel.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+
+                <!-- Card 1 -->
+                <div class="bg-white border border-brand-primary/15 rounded-2xl p-7 text-left shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-[#4E7A3E] flex items-center justify-center text-white font-bold text-sm flex-shrink-0">E</div>
+                        <div>
+                            <p class="font-bold text-brand-dark text-sm">Edy Car</p>
+                            <p class="text-brand-dark/40 text-xs">2 anos atrás</p>
+                        </div>
+                        <div class="ml-auto flex-shrink-0"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google" class="w-5 h-5"></div>
+                    </div>
+                    <div class="flex gap-0.5 mb-3">
+                        <i class="ph-fill ph-star text-amber-400 text-sm"></i><i class="ph-fill ph-star text-amber-400 text-sm"></i><i class="ph-fill ph-star text-amber-400 text-sm"></i><i class="ph-fill ph-star text-amber-400 text-sm"></i><i class="ph-fill ph-star text-amber-400 text-sm"></i>
+                    </div>
+                    <p class="text-brand-dark/70 text-sm leading-relaxed">Amei o atendimento! Todos os funcionários são muito educados e atenciosos. A Dra. Vanessa é maravilhosa, ótima profissional e muito educada... parabéns pela <strong>equipe</strong> maravilhosa!</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white border border-brand-primary/15 rounded-2xl p-7 text-left shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-[#3B6E8C] flex items-center justify-center text-white font-bold text-sm flex-shrink-0">M</div>
+                        <div>
+                            <p class="font-bold text-brand-dark text-sm">Maria do Socorro Fernandes</p>
+                            <p class="text-brand-dark/40 text-xs">4 meses atrás</p>
+                        </div>
+                        <div class="ml-auto flex-shrink-0"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google" class="w-5 h-5"></div>
+                    </div>
+                    <div class="flex gap-0.5 mb-3">
+                        <i class="ph-fill ph-star text-amber-400 text-sm"></i><i class="ph-fill ph-star text-amber-400 text-sm"></i><i class="ph-fill ph-star text-amber-400 text-sm"></i><i class="ph-fill ph-star text-amber-400 text-sm"></i><i class="ph-fill ph-star text-amber-400 text-sm"></i>
+                    </div>
+                    <p class="text-brand-dark/70 text-sm leading-relaxed">Amei... Atendimento maravilhoso, empatia, acolhimento ao paciente... e a Dra. Vanessa Gurgel, uma profissional nota mil..... Voltarei sempre... Amei o atendimento.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white border border-brand-primary/15 rounded-2xl p-7 text-left shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-[#C0392B] flex items-center justify-center text-white font-bold text-sm flex-shrink-0">D</div>
+                        <div>
+                            <p class="font-bold text-brand-dark text-sm">Daize M. da Mata</p>
+                            <p class="text-brand-dark/40 text-xs">8 meses atrás</p>
+                        </div>
+                        <div class="ml-auto flex-shrink-0"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google" class="w-5 h-5"></div>
+                    </div>
+                    <div class="flex gap-0.5 mb-3">
+                        <i class="ph-fill ph-star text-amber-400 text-sm"></i><i class="ph-fill ph-star text-amber-400 text-sm"></i><i class="ph-fill ph-star text-amber-400 text-sm"></i><i class="ph-fill ph-star text-amber-400 text-sm"></i><i class="ph-fill ph-star text-amber-400 text-sm"></i>
+                    </div>
+                    <p class="text-brand-dark/70 text-sm leading-relaxed">Ótimo atendimento. Muito bem recebida. A médica é de uma delicadeza imensa, muito paciente, atende com olho no olho... ela fala e espera a gente falar... muito educada. Excelente profissional. Tem minhas cinco estrelas.</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white border border-brand-primary/15 rounded-2xl p-7 text-left shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-[#8E44AD] flex items-center justify-center text-white font-bold text-sm flex-shrink-0">R</div>
+                        <div>
+                            <p class="font-bold text-brand-dark text-sm">Rayane Soares</p>
+                            <p class="text-brand-dark/40 text-xs">4 meses atrás</p>
+                        </div>
+                        <div class="ml-auto flex-shrink-0"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google" class="w-5 h-5"></div>
+                    </div>
+                    <div class="flex gap-0.5 mb-3">
+                        <i class="ph-fill ph-star text-amber-400 text-sm"></i><i class="ph-fill ph-star text-amber-400 text-sm"></i><i class="ph-fill ph-star text-amber-400 text-sm"></i><i class="ph-fill ph-star text-amber-400 text-sm"></i><i class="ph-fill ph-star text-amber-400 text-sm"></i>
+                    </div>
+                    <p class="text-brand-dark/70 text-sm leading-relaxed">Atendimento maravilhoso, equipe nota 1000, procedimentos super tranquilos. 🙌🙌🙌❤️</p>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="bg-white border border-brand-primary/15 rounded-2xl p-7 text-left shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-[#1A7A4E] flex items-center justify-center text-white font-bold text-sm flex-shrink-0">S</div>
+                        <div>
+                            <p class="font-bold text-brand-dark text-sm">Simone Silva</p>
+                            <p class="text-brand-dark/40 text-xs">6 meses atrás</p>
+                        </div>
+                        <div class="ml-auto flex-shrink-0"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google" class="w-5 h-5"></div>
+                    </div>
+                    <div class="flex gap-0.5 mb-3">
+                        <i class="ph-fill ph-star text-amber-400 text-sm"></i><i class="ph-fill ph-star text-amber-400 text-sm"></i><i class="ph-fill ph-star text-amber-400 text-sm"></i><i class="ph-fill ph-star text-amber-400 text-sm"></i><i class="ph-fill ph-star text-amber-400 text-sm"></i>
+                    </div>
+                    <p class="text-brand-dark/70 text-sm leading-relaxed">Profissionais super educados e atenciosos, médico Dr. Luiz Adriano, sorridente e atendimento impecável.</p>
+                </div>
+
+                <!-- Card 6 — Destaque -->
+                <div class="bg-brand-dark rounded-2xl p-7 text-left shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                    <div class="flex items-center gap-3 mb-6">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google" class="w-8 h-8">
+                        <div>
+                            <p class="font-bold text-white text-sm">Google Avaliações</p>
+                            <p class="text-white/40 text-xs">Instituto Vanessa Gurgel</p>
+                        </div>
+                    </div>
+                    <div class="flex items-baseline gap-3 mb-2">
+                        <span class="font-serif text-6xl font-bold text-brand-primary">4.9</span>
+                        <div class="flex gap-0.5">
+                            <i class="ph-fill ph-star text-amber-400 text-lg"></i><i class="ph-fill ph-star text-amber-400 text-lg"></i><i class="ph-fill ph-star text-amber-400 text-lg"></i><i class="ph-fill ph-star text-amber-400 text-lg"></i><i class="ph-fill ph-star text-amber-400 text-lg"></i>
+                        </div>
+                    </div>
+                    <p class="text-white/50 text-sm">270+ avaliações verificadas</p>
+                </div>
+
+            </div>
+            
+            <div class="inline-flex flex-col items-center gap-4">
+                <a href="https://www.google.com/maps/place/Dra.+Vanessa+Gurgel+%7C+Dermatologista+e+Est%C3%A9tica+em+Barreiras/@-12.1511517,-44.9948033,16.75z/data=!4m8!3m7!1s0x75f8b014170aa91:0xefd38a7775a7e31a!8m2!3d-12.1510564!4d-44.9964049!9m1!1b1!16s%2Fg%2F11ghfvj__p?entry=ttu&g_ep=EgoyMDI2MDQyMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="inline-flex items-center gap-3 font-bold text-brand-dark text-xl hover:text-brand-primary transition-colors bg-brand-accent px-8 py-4 rounded-full shadow-lg">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google" class="w-6 h-6"> Ver mais avaliações no Google
+                </a>
+            </div>
+        </div>
+    </section>
+
+    </section>
+
+    <!-- Clinic/Location -->
+    <section id="instituto" class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <div class="text-brand-primary font-bold tracking-widest uppercase text-sm mb-4">Onde Estamos</div>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold mb-4 text-brand-dark">A Melhor Estrutura de Barreiras</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="rounded-[40px] overflow-hidden shadow-2xl relative" style="height:460px;">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.012!2d-44.9964049!3d-12.1510564!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x75f8b014170aa91%3A0xefd38a7775a7e31a!2sDra.%20Vanessa%20Gurgel%20%7C%20Dermatologista%20e%20Est%C3%A9tica%20em%20Barreiras!5e0!3m2!1spt-BR!2sbr!4v1714000000000!5m2!1spt-BR!2sbr"
+                        width="100%"
+                        height="100%"
+                        style="border:0;"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Instituto Vanessa Gurgel - Localização">
+                    </iframe>
+                </div>
+                <div>
+                    <h2 class="font-serif text-4xl font-bold text-brand-dark mb-6">Instituto Vanessa Gurgel</h2>
+                    <p class="text-brand-dark/70 text-lg mb-8 leading-relaxed">
+                        Um espaço multidisciplinar pensado para o seu conforto, unindo excelência médica, tecnologia avançada e um ambiente luxuoso e acolhedor no coração de Barreiras.
+                    </p>
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-brand-accent flex items-center justify-center flex-shrink-0">
+                                <i class="ph-fill ph-map-pin text-xl text-brand-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brand-dark">Localização</h4>
+                                <p class="text-brand-dark/70">Rua Cap. Manoel Miranda, 698 — Centro<br>Barreiras — BA, 47800-000</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-brand-accent flex items-center justify-center flex-shrink-0">
+                                <i class="ph-fill ph-whatsapp-logo text-xl text-brand-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brand-dark">WhatsApp</h4>
+                                <p class="text-brand-dark/70">+55 (77) 99915-5465</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-brand-accent flex items-center justify-center flex-shrink-0">
+                                <i class="ph-fill ph-instagram-logo text-xl text-brand-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brand-dark">Instagram</h4>
+                                <div class="flex flex-col gap-2 mt-1">
+                                    <a href="https://www.instagram.com/dravanessagurgel/" target="_blank" class="text-brand-dark/70 hover:text-brand-primary transition-colors flex items-center gap-2">
+                                        @dravanessagurgel <span class="text-[10px] bg-brand-dark text-brand-primary px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">Doutora</span>
+                                    </a>
+                                    <a href="https://www.instagram.com/institutovanessagurgel/" target="_blank" class="text-brand-dark/70 hover:text-brand-primary transition-colors flex items-center gap-2">
+                                        @institutovanessagurgel <span class="text-[10px] bg-brand-primary/10 text-brand-primary border border-brand-primary/20 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">Instituto</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 mt-8">
+                        <a href="https://maps.app.goo.gl/JafYJkdNJsLvLsDF8" target="_blank" class="btn-gold px-8 py-4 rounded-full inline-block font-bold uppercase tracking-wider text-sm">
+                            <i class="ph-bold ph-map-pin mr-2"></i> Ver no Mapa
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section class="py-24 bg-brand-primary bg-gradient-to-br from-[#B8860B] to-[#D4A574] text-white text-center">
+        <div class="max-w-4xl mx-auto px-6 lg:px-8">
+            <h2 class="font-serif text-4xl md:text-5xl font-bold mb-6">Sua beleza merece o padrão ouro.</h2>
+            <p class="text-xl mb-10 text-white/90">Agende sua avaliação e descubra o melhor tratamento para você. Atendimentos semanais com horários limitados.</p>
+            <a href="https://api.whatsapp.com/send?phone=5577999155465" target="_blank" class="bg-brand-dark text-white px-10 py-5 rounded-full text-sm uppercase tracking-widest font-bold inline-flex items-center gap-2 hover:bg-black transition-colors shadow-2xl hover:-translate-y-1">
+                <i class="ph-fill ph-whatsapp-logo text-xl"></i> Agendar minha avaliação
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-white pt-20 pb-10 border-t-4 border-brand-primary">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-12 mb-16">
+                <div>
+                    <div class="mb-6 inline-block bg-white/80 p-3 rounded-2xl">
+                        <img src="assets/img/logo.webp" alt="Instituto Vanessa Gurgel" class="h-10 w-auto object-contain">
+                    </div>
+                    <p class="text-white/60 mb-6">Ciência aplicada à estética há 15 anos.<br>A sua segurança é a base de tudo.</p>
+                    <div class="flex space-x-4">
+                        <a href="https://www.instagram.com/dravanessagurgel/" target="_blank" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-primary transition-colors"><i class="ph-fill ph-instagram-logo text-xl"></i></a>
+                        <a href="https://www.instagram.com/institutovanessagurgel/" target="_blank" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-primary transition-colors"><i class="ph-fill ph-buildings text-xl"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-serif text-xl font-bold mb-6">Tratamentos</h4>
+                    <ul class="space-y-3 text-white/60">
+                        <li>Laser Discovery Pico</li>
+                        <li>Harmonização Facial</li>
+                        <li>Ultraformer MPT</li>
+                        <li>Toxina Botulínica</li>
+                        <li>Dermatologia Clínica</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-serif text-xl font-bold mb-6">Contato</h4>
+                    <ul class="space-y-3 text-white/60">
+                        <li>Rua Cap. Manoel Miranda, 698</li>
+                        <li>Barreiras — BA</li>
+                        <li>(77) 99915-5465</li>
+                        <li>(77) 3611-0678</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center pt-8 border-t border-white/10 text-white/40 text-sm">
+                <p>&copy; 2026 Instituto Vanessa Gurgel. Desenvolvido por Impulsy.ai.</p>
+                <p class="mt-2 text-xs">CRM-BA 20578 | RQE 15734</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a href="https://api.whatsapp.com/send?phone=5577999155465" target="_blank" class="float-wpp">
+        <i class="ph-fill ph-whatsapp-logo"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu
+        const menuToggle = document.getElementById('menu-toggle');
+        const menuClose = document.getElementById('menu-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.remove('translate-x-full');
+        });
+
+        menuClose.addEventListener('click', () => {
+            mobileMenu.classList.add('translate-x-full');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('translate-x-full');
+            });
+        });
+
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Preloader
+        window.addEventListener('load', () => {
+            gsap.to('#preloader', {
+                opacity: 0,
+                duration: 1,
+                ease: 'power2.inOut',
+                onComplete: () => {
+                    document.getElementById('preloader').style.display = 'none';
+                    initAnimations();
+                }
+            });
+        });
+
+        function initAnimations() {
+            // Mask texts
+            document.querySelectorAll('.mask-text').forEach(text => {
+                text.classList.add('revealed');
+            });
+
+            // Fade Up Elements
+            gsap.utils.toArray('.shimmer-card').forEach(card => {
+                gsap.from(card, {
+                    scrollTrigger: {
+                        trigger: card,
+                        start: 'top 85%'
+                    },
+                    y: 50,
+                    opacity: 0,
+                    duration: 0.8,
+                    ease: 'power3.out'
+                });
+            });
+        }
+    </script>
+    <!-- Hero Particles Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const particlesContainer = document.getElementById('heroParticles');
+            if (particlesContainer) {
+                const particleCount = 20;
+                for (let i = 0; i < particleCount; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    const size = Math.random() * 6 + 3; 
+                    particle.style.width = `${size}px`;
+                    particle.style.height = `${size}px`;
+                    particle.style.left = `${Math.random() * 100}%`;
+                    particle.style.top = `${Math.random() * 100}%`;
+                    const duration = Math.random() * 10 + 10; 
+                    particle.style.animation = `floatParticle ${duration}s linear infinite`;
+                    particle.style.animationDelay = `${Math.random() * 5}s`;
+                    particlesContainer.appendChild(particle);
+                }
+            }
+        });
+    </script>
+
+    <!-- Results Carousel Script -->
+    <script>
+        const resultsData = [
+            {
+                img: 'assets/img/resultados/botox.png',
+                tag: 'Rejuvenescimento',
+                title: 'Toxina Botulínica',
+                desc: 'Suavização elegante de rugas e linhas de expressão, garantindo um aspecto natural, descansado e preservando a identidade do paciente.'
+            },
+            {
+                img: 'assets/img/resultados/preenchimento.png',
+                tag: 'Harmonização Facial',
+                title: 'Preenchimento Facial',
+                desc: 'Restauração de volume e contorno através de ácido hialurônico de alta tecnologia, projetando traços com sofisticação e precisão.'
+            },
+            {
+                img: 'assets/img/resultados/melasma.png',
+                tag: 'Tecnologia a Laser',
+                title: 'Discovery Pico Laser',
+                desc: 'O padrão ouro mundial para o tratamento de melasma e manchas. Pulsos ultrarrápidos que fragmentam o pigmento sem agredir a pele.'
+            },
+            {
+                img: 'assets/img/resultados/radiofrequencia.png',
+                tag: 'Estímulo de Colágeno',
+                title: 'Secret Microagulhamento',
+                desc: 'Radiofrequência microagulhada que age nas camadas mais profundas da pele, revolucionando o tratamento de cicatrizes, poros e textura.'
+            },
+            {
+                img: 'assets/img/resultados/criofrequencia.png',
+                tag: 'Contorno Corporal',
+                title: 'Criofrequência',
+                desc: 'Tecnologia de choque térmico que combate a flacidez e a gordura localizada simultaneamente, promovendo um efeito lifting imediato.'
+            },
+            {
+                img: 'assets/img/resultados/tsculptor.png',
+                tag: 'Alta Performance',
+                title: 'T-Sculptor',
+                desc: 'Campo eletromagnético de alta intensidade para tonificação e hipertrofia muscular não invasiva. O equivalente a milhares de abdominais em minutos.'
+            },
+            {
+                img: 'assets/img/resultados/limpeza.png',
+                tag: 'Skin Care Avançado',
+                title: 'Limpeza de Pele Profunda',
+                desc: 'Renovação celular completa, remoção de impurezas e desobstrução de poros, preparando a pele para a máxima absorção de ativos.'
+            }
+        ];
+
+        let currentResult = 0;
+        const imgEl = document.getElementById('result-img');
+        const tagEl = document.getElementById('result-tag');
+        const titleEl = document.getElementById('result-title');
+        const descEl = document.getElementById('result-desc');
+        const dotsContainer = document.getElementById('result-dots');
+
+        // Init dots
+        if (dotsContainer) {
+            resultsData.forEach((_, i) => {
+                const dot = document.createElement('div');
+                dot.className = `w-2 h-2 rounded-full transition-all duration-300 ${i === 0 ? 'bg-brand-primary w-6' : 'bg-white/20'}`;
+                dotsContainer.appendChild(dot);
+            });
+        }
+
+        function updateResultDOM(index) {
+            const data = resultsData[index];
+            
+            // Fade out
+            imgEl.style.opacity = '0';
+            tagEl.style.opacity = '0';
+            titleEl.style.opacity = '0';
+            descEl.style.opacity = '0';
+
+            setTimeout(() => {
+                imgEl.src = data.img;
+                tagEl.textContent = data.tag;
+                titleEl.textContent = data.title;
+                descEl.textContent = data.desc;
+
+                // Update dots
+                Array.from(dotsContainer.children).forEach((dot, i) => {
+                    dot.className = `w-2 h-2 rounded-full transition-all duration-300 ${i === index ? 'bg-brand-primary w-6' : 'bg-white/20'}`;
+                });
+
+                // Fade in
+                imgEl.style.opacity = '1';
+                tagEl.style.opacity = '1';
+                titleEl.style.opacity = '1';
+                descEl.style.opacity = '1';
+                
+                // Add smooth transition to texts
+                tagEl.style.transition = 'opacity 0.4s ease';
+                titleEl.style.transition = 'opacity 0.4s ease 0.1s';
+                descEl.style.transition = 'opacity 0.4s ease 0.2s';
+            }, 300);
+        }
+
+        function nextResult() {
+            currentResult = (currentResult + 1) % resultsData.length;
+            updateResultDOM(currentResult);
+        }
+
+        function prevResult() {
+            currentResult = (currentResult - 1 + resultsData.length) % resultsData.length;
+            updateResultDOM(currentResult);
+        }
+    </script>
+    
+    <!-- Floating WhatsApp Button -->
+    <a id="whatsapp-fab" href="https://api.whatsapp.com/send?phone=5577999155465" target="_blank" class="float-wpp fab-pulse">
+        <i class="ph-fill ph-whatsapp-logo"></i>
+    </a>
+
+    <!-- Elite UX & SEO Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 2. Custom Cursor
+            const cursor = document.createElement('div');
+            cursor.className = 'custom-cursor hidden md:block';
+            document.body.appendChild(cursor);
+
+            let mouseX = window.innerWidth / 2;
+            let mouseY = window.innerHeight / 2;
+            let cursorX = mouseX;
+            let cursorY = mouseY;
+
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+            });
+
+            // Smooth cursor follow
+            gsap.ticker.add(() => {
+                const dt = 1.0 - Math.pow(1.0 - 0.2, gsap.ticker.deltaRatio());
+                cursorX += (mouseX - cursorX) * dt;
+                cursorY += (mouseY - cursorY) * dt;
+                cursor.style.left = cursorX + 'px';
+                cursor.style.top = cursorY + 'px';
+            });
+
+            // Cursor hover states
+            document.querySelectorAll('a, button, .shimmer-card').forEach(el => {
+                el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+                el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+            });
+
+            // 3. Scroll Progress Bar
+            const progressBar = document.createElement('div');
+            progressBar.id = 'scroll-progress';
+            document.body.appendChild(progressBar);
+
+            window.addEventListener('scroll', () => {
+                const scrollPercent = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+                progressBar.style.width = scrollPercent + '%';
+            });
+
+            // 4. Schema.org SEO Injection (Hydrated via config.js)
+            if (typeof CLIENT_CONFIG !== 'undefined') {
+                const schema = {
+                    "@context": "https://schema.org",
+                    "@type": "MedicalClinic",
+                    "name": CLIENT_CONFIG.name,
+                    "image": window.location.origin + "/assets/img/logo.webp",
+                    "@id": window.location.origin,
+                    "url": window.location.origin,
+                    "telephone": CLIENT_CONFIG.phoneFormatted,
+                    "address": {
+                        "@type": "PostalAddress",
+                        "streetAddress": "Rua Cap. Manoel Miranda, 698 - Centro",
+                        "addressLocality": "Barreiras",
+                        "addressRegion": "BA",
+                        "postalCode": "47800-000",
+                        "addressCountry": "BR"
+                    },
+                    "aggregateRating": {
+                        "@type": "AggregateRating",
+                        "ratingValue": "4.9",
+                        "reviewCount": "270"
+                    }
+                };
+                
+                const script = document.createElement('script');
+                script.type = 'application/ld+json';
+                script.text = JSON.stringify(schema);
+                document.head.appendChild(script);
+            }
+            
+            // 5. Intelligent Split Text Animation (Titles)
+            gsap.utils.toArray('h2.font-serif').forEach(title => {
+                // Simple split logic by word
+                const words = title.innerText.split(' ');
+                title.innerHTML = '';
+                words.forEach(word => {
+                    const span = document.createElement('span');
+                    span.innerText = word + ' ';
+                    span.style.display = 'inline-block';
+                    span.style.opacity = '0';
+                    span.style.transform = 'translateY(20px)';
+                    title.appendChild(span);
+                });
+                
+                gsap.to(title.children, {
+                    scrollTrigger: {
+                        trigger: title,
+                        start: 'top 85%'
+                    },
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.8,
+                    stagger: 0.1,
+                    ease: 'power3.out'
+                });
+            });
+            
+            // 6. Parallax Backgrounds
+            gsap.utils.toArray('.bg-cover').forEach(bg => {
+                gsap.to(bg, {
+                    scrollTrigger: {
+                        trigger: bg.parentElement,
+                        start: "top bottom",
+                        end: "bottom top",
+                        scrub: true
+                    },
+                    y: 100, // Move background down as user scrolls up
+                    ease: "none"
+                });
+            });
+            
+            // 7. Add loading="lazy" to all off-screen images automatically
+            document.querySelectorAll('img:not(.hero-img)').forEach(img => {
+                if(!img.hasAttribute('loading')) {
+                    img.setAttribute('loading', 'lazy');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

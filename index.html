@@ -1124,17 +1124,26 @@
             }
             
             // 5. Intelligent Split Text Animation (Titles)
-            gsap.utils.toArray('h2.font-serif').forEach(title => {
-                // Simple split logic by word
-                const words = title.innerText.split(' ');
+            gsap.utils.toArray('h2.font-serif, h3.font-serif').forEach(title => {
+                // Captura o texto original e limpa espaços extras
+                const originalText = title.innerText.trim();
+                if (!originalText) return;
+
+                const words = originalText.split(/\s+/);
                 title.innerHTML = '';
-                words.forEach(word => {
+                
+                words.forEach((word, index) => {
                     const span = document.createElement('span');
-                    span.innerText = word + ' ';
+                    span.innerText = word;
                     span.style.display = 'inline-block';
                     span.style.opacity = '0';
                     span.style.transform = 'translateY(20px)';
                     title.appendChild(span);
+                    
+                    // Adiciona espaço real entre as palavras (fora do span)
+                    if (index < words.length - 1) {
+                        title.appendChild(document.createTextNode(' '));
+                    }
                 });
                 
                 gsap.to(title.children, {
